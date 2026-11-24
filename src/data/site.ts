@@ -33,6 +33,7 @@ export const STATS = [
 export interface ServiceBullet {
   text: string;
   fn?: string;
+  href?: string;
 }
 
 export const SERVICES: {
@@ -101,6 +102,7 @@ export const SERVICES: {
         fn: 'c',
       },
       { text: 'Cloud, VPC, on-premises, and edge deployment' },
+      { text: 'Custom CRM integration on Twenty, the open-source CRM, as a Twenty partner', href: '/crm/' },
     ],
     get: 'AI your own ops team can run.',
   },

@@ -4,6 +4,13 @@ import WindField from '../components/WindField.astro';
 import Eyebrow from '../components/Eyebrow.astro';
 import CTABand from '../components/CTABand.astro';
 import { SITE, STATS, SERVICES, PROJECTS, MODELS, INDUSTRIES } from '../data/site';
+
+const AWARDS = [
+  { label: 'Editor’s Choice', value: 'Communications Engineering (Nature)' },
+  { label: 'Top 25, 2022', value: 'Nature Communications, Health Sciences' },
+  { label: '1st place, 2015', value: 'Brain Tumor Segmentation, MICCAI' },
+  { label: 'Press', value: 'The Wall Street Journal' },
+];
 ---
 
 <Base
@@ -11,7 +18,7 @@ import { SITE, STATS, SERVICES, PROJECTS, MODELS, INDUSTRIES } from '../data/sit
 >
   <!-- Hero -->
   <section class="relative overflow-hidden">
-    <WindField class="text-ink" />
+    <WindField class="text-ink" interactive />
     <div class="relative mx-auto grid max-w-6xl gap-12 px-5 pb-16 pt-20 md:pb-24 md:pt-28 lg:grid-cols-12">
       <div class="lg:col-span-7">
         <Eyebrow label="AI operationalization consultancy" class="reveal" />
@@ -125,7 +132,7 @@ import { SITE, STATS, SERVICES, PROJECTS, MODELS, INDUSTRIES } from '../data/sit
           helping set the standards medical AI is measured against.
         </p>
       </div>
-      <div class="lg:col-span-5">
+      <div class="grid items-start gap-10 sm:grid-cols-2 sm:gap-6 lg:col-span-5">
         <!-- The badge asset ships with its own white card + border; don't box it again. -->
         <ui-button><a href="/blog/20260727-openai-select-partner/" class="group block max-w-[19rem]">
           <img
@@ -139,25 +146,31 @@ import { SITE, STATS, SERVICES, PROJECTS, MODELS, INDUSTRIES } from '../data/sit
             Announced July 2026 · read the release <span aria-hidden="true">→</span>
           </span>
         </a></ui-button>
-        <ul class="mt-10 divide-y divide-ink/10 border-y border-ink/10">
-          <li class="flex items-baseline justify-between gap-6 py-4">
-            <span class="label-mono shrink-0 text-slate">Editor’s Choice</span>
-            <span class="text-right font-display text-lg">Communications Engineering (Nature)</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-4">
-            <span class="label-mono shrink-0 text-slate">Top 25, 2022</span>
-            <span class="text-right font-display text-lg">Nature Communications, Health Sciences</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-4">
-            <span class="label-mono shrink-0 text-slate">1st place, 2015</span>
-            <span class="text-right font-display text-lg">Brain Tumor Segmentation, MICCAI</span>
-          </li>
-          <li class="flex items-baseline justify-between gap-6 py-4">
-            <span class="label-mono shrink-0 text-slate">Press</span>
-            <span class="text-right font-display text-lg">The Wall Street Journal</span>
-          </li>
-        </ul>
+        <ui-button><a href="/blog/20261126-twenty-crm-partner/" class="group block max-w-[19rem]">
+          <img
+            src="/img/twenty-crm-partner.png"
+            alt="Twenty partner logo: The #1 Open-Source CRM"
+            width="633"
+            height="376"
+            loading="lazy"
+            decoding="async"
+            class="w-full transition-transform duration-200 motion-safe:group-hover:-translate-y-1"
+          />
+          <span class="label-mono mt-4 block text-slate transition-colors group-hover:text-saffron-text">
+            Announced November 2026 · read the release <span aria-hidden="true">→</span>
+          </span>
+        </a></ui-button>
       </div>
+      <ul aria-label="Recognitions" class="divide-y divide-ink/10 border-y border-ink/10 md:grid md:grid-cols-4 md:divide-x md:divide-y-0 lg:col-span-12">
+        {
+          AWARDS.map((a) => (
+            <li class="flex items-baseline justify-between gap-6 py-4 md:flex-col md:items-start md:justify-start md:gap-2 md:px-6 md:py-6 md:first:pl-0 md:last:pr-0">
+              <span class="label-mono shrink-0 text-slate">{a.label}</span>
+              <span class="text-right font-display text-lg md:text-left">{a.value}</span>
+            </li>
+          ))
+        }
+      </ul>
     </div>
   </section>
 
@@ -167,25 +180,19 @@ import { SITE, STATS, SERVICES, PROJECTS, MODELS, INDUSTRIES } from '../data/sit
     <h2 class="h-display mt-4 max-w-2xl text-4xl md:text-5xl">
       Our frameworks run in research hospitals worldwide.
     </h2>
-    <ul class="mt-14 divide-y divide-ink/10 border-y border-ink/10">
+    <ul class="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
       {
         PROJECTS.map((p) => (
           <li>
             <ui-button><a
               href={p.href}
               rel="noopener"
-              class="group grid gap-x-8 gap-y-2 py-6 transition-colors md:grid-cols-[9rem_1fr_auto]"
+              class="group block border-t-2 border-ink/80 pt-5 transition duration-200 motion-safe:hover:-translate-y-1 hover:border-saffron"
             >
-              <span class="font-display text-xl transition-colors group-hover:text-saffron-text">
-                {p.name}
-              </span>
-              <span class="leading-relaxed text-ink-soft">
-                {p.desc}
-                <span class="mt-1.5 block font-mono text-[11px] uppercase tracking-[0.14em] text-slate">
-                  {p.meta}
-                </span>
-              </span>
-              <span class="label-mono self-baseline text-slate transition-colors group-hover:text-saffron-text">
+              <h3 class="font-display text-xl transition-colors group-hover:text-saffron-text">{p.name}</h3>
+              <p class="mt-3 text-sm leading-relaxed text-ink-soft">{p.desc}</p>
+              <p class="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-slate">{p.meta}</p>
+              <span class="label-mono mt-4 block text-slate transition-colors group-hover:text-saffron-text">
                 GitHub <span aria-hidden="true">↗</span>
               </span>
             </a></ui-button>

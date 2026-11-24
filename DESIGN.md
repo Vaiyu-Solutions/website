@@ -418,20 +418,21 @@ section further down the page.
 
 48 seconds is deliberate. It is slow enough that it reads as ambient rather than animated.
 
-**Hover.** Three transitions, and no others:
+**Hover.** Four transitions, and no others:
 
 | Transition | Duration | Where |
 | --- | --- | --- |
 | `transition-colors` | 150ms (link recipes) or Tailwind default | Text going saffron, card rules going saffron, button fill |
-| `transition duration-200 motion-safe:hover:-translate-y-1` | 200ms | Engagement-model cards and the OpenAI badge lift 4px, under `motion-safe` only |
+| `transition duration-200 motion-safe:hover:-translate-y-1` | 200ms | Engagement-model cards, project cards, and the partner badges lift 4px, under `motion-safe` only |
 | `transition-transform motion-safe:group-hover:translate-x-0.5` | default | Arrows nudge 2px right, under `motion-safe` only |
+| Hero streamline lean and glow (script, mouse only) | 12% of the remaining lean per frame | Hero streamlines lean toward a mouse pointer; off for touch and under reduced motion |
 
 Also: `Detail →` on a home services card is `opacity-0` and appears on `group-hover` **and**
 `group-focus-visible`, so keyboard users get it too.
 
 **Reduced motion.** `prefers-reduced-motion: reduce` disables every `.reveal` variant and `.windline`
 with `!important`, and turns off `scroll-behavior: smooth`. The card lift and arrow nudge are
-`motion-safe:` variants, so they stop too. Colour transitions stay: they are not motion.
+`motion-safe:` variants, so they stop too, and the hero streamlines' pointer response checks the same query. Colour transitions stay: they are not motion.
 
 ---
 
@@ -501,7 +502,9 @@ absolutely positioned, `pointer-events-none`, `aria-hidden`. Five strokes use `c
 to 7% opacity; one uses `var(--windline-accent)` at 35% and carries the drift animation.
 
 Requires `relative overflow-hidden` on the parent section and `relative` on the content wrapper.
-Used on every page hero, plus the home and sector credibility bands.
+Used on every page hero with `interactive`, plus the home and sector credibility bands without it.
+
+On a hero, the streamlines lean up to 10 units toward a mouse pointer within 170 units, the nearest ones brighten, and a faint `--windline-accent` glow follows the pointer and fades when it leaves. The script ships once per page with the component. Touch input and `prefers-reduced-motion` leave the field still.
 
 ### 8.6 `CTABand.astro`
 
@@ -834,14 +837,13 @@ should stay unique to this role.
   <WindField class="text-ink" />
   <div class="relative mx-auto grid max-w-6xl gap-12 px-5 py-20 md:py-24 lg:grid-cols-12">
     <div class="lg:col-span-7"> <!-- Eyebrow, h2, prose with <strong> journal names --> </div>
-    <div class="lg:col-span-5"> <!-- OpenAI badge, then a divide-y list of recognitions --> </div>
+    <div class="grid items-start gap-10 sm:grid-cols-2 sm:gap-6 lg:col-span-5"> <!-- OpenAI and Twenty badges, side by side from sm --> </div>
+    <ul aria-label="Recognitions" class="divide-y divide-ink/10 border-y border-ink/10 md:grid md:grid-cols-4 md:divide-x md:divide-y-0 lg:col-span-12"> <!-- Four recognitions: one row from md, a divide-y column below --> </ul>
   </div>
 </section>
 ```
 
-The recognition list uses `label-mono text-slate` on the left ("Editor's Choice", "Top 25, 2022")
-against `text-right font-display text-lg` on the right (the venue). Award on the left, authority on
-the right.
+From `md`, the recognitions form one full-width row of four cells: `label-mono text-slate` for the award ("Editor's Choice", "Top 25, 2022") above `font-display text-lg` for the venue. Below `md` they stack as a `divide-y` column, with the award on the left and the venue on the right.
 
 ---
 
@@ -856,6 +858,7 @@ the right.
 | `public/favicon.svg` | 64 × 64 | Ink tile, `rx="14"`, three wind strokes: `#e89b3c`, `#faf7f2`, `#e89b3c` at 55% |
 | `public/img/openai-select-partner.svg` | 375 × 177 | OpenAI Select Partner badge |
 | `public/img/openai-select-partner.png` | 1125 × 531 | Same badge, for social cards |
+| `public/img/twenty-crm-partner.png` | 633 × 376 | Twenty partner logo, in the home badge row |
 | `public/img/sarthak-pati.jpg` | 800 × 800 | Founder headshot |
 | `public/img/crm/intake.webp`, `pipeline.webp`, `drafts.webp`, each with a `-dark` twin | 1280 × 720 each | Demo-workspace screens on `/crm`, light and dark, lossless (§8.18) |
 
@@ -866,6 +869,7 @@ Notes:
   frame. `h-9 w-[178px]` is the asset's ratio at that height.
 - The OpenAI badge ships with its own white card and border. Do not put it in another box. It gets
   `group-hover:-translate-y-1` and a `label-mono` caption below.
+- The Twenty logo has an opaque white background and no border. It gets the same lift and caption. Do not add a CSS border to it: that would be a fourth bordered form (principle 1).
 - `logo_full_square.png` is not actually square (1.313:1). It is rendered `h-7 w-7 object-contain`,
   so it letterboxes cleanly, but a true square export would be better.
 - `favicon.svg` is off-palette: its strokes are `#e89b3c` and `#faf7f2`, neither of which is a

@@ -7,6 +7,7 @@ const routes = [
   '/announcements/',
   '/blog/',
   '/blog/20261119-three-questions-ai-scope/',
+  '/blog/20261126-twenty-crm-partner/',
   '/contact/',
   '/crm/',
   '/energy-and-utilities/',
@@ -444,5 +445,80 @@ test.describe('web component lifecycle and pre-upgrade rendering', () => {
       }
       await context.close();
     }
+  });
+});
+
+test.describe('home credibility band and partner links', () => {
+  const awardRows = 'ul[aria-label="Recognitions"] > li';
+
+  test('the Twenty logo links to its announcement', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('a[href="/blog/20261126-twenty-crm-partner/"] img')).toHaveAttribute(
+      'alt',
+      /Twenty partner logo/,
+    );
+  });
+
+  test('the awards sit in one row on desktop', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto('/');
+    const tops = await page
+      .locator(awardRows)
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    expect(tops).toHaveLength(4);
+    expect(Math.max(...tops) - Math.min(...tops)).toBeLessThan(1);
+  });
+
+  test('the awards stack as a column on mobile', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    const tops = await page
+      .locator(awardRows)
+      .evaluateAll((els) => els.map((el) => el.getBoundingClientRect().top));
+    expect(tops).toHaveLength(4);
+    for (let i = 1; i < tops.length; i++) expect(tops[i]).toBeGreaterThan(tops[i - 1]);
+  });
+
+  test('the Deployment service lists the CRM integration and links to /crm', async ({ page }) => {
+    await page.goto('/services/');
+    await expect(page.locator('#deployment a[href="/crm/"]')).toHaveText(
+      'Custom CRM integration on Twenty, the open-source CRM, as a Twenty partner',
+    );
+  });
+});
+
+test.describe('hero streamlines respond to the mouse', () => {
+  test.use({ viewport: { width: 1280, height: 900 } });
+
+  test('streamlines lean and the glow follows the pointer', async ({ page }) => {
+    await page.goto('/');
+    const field = await page.locator('svg[data-wind-interactive]').boundingBox();
+    if (!field) throw new Error('hero field not found');
+    await page.mouse.move(field.x + field.width * 0.5, field.y + field.height * 0.5, { steps: 4 });
+    await expect
+      .poll(() =>
+        page
+          .locator('svg[data-wind-interactive] path')
+          .evaluateAll((els) => els.some((el) => (el as SVGElement).style.transform !== '')),
+      )
+      .toBe(true);
+    await expect
+      .poll(() =>
+        page.locator('svg[data-wind-interactive] .wind-glow').evaluate((el) => (el as SVGElement).style.opacity),
+      )
+      .toBe('1');
+  });
+
+  test('reduced motion keeps the streamlines still', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    const field = await page.locator('svg[data-wind-interactive]').boundingBox();
+    if (!field) throw new Error('hero field not found');
+    await page.mouse.move(field.x + field.width * 0.5, field.y + field.height * 0.5, { steps: 4 });
+    await page.waitForTimeout(300);
+    const moved = await page
+      .locator('svg[data-wind-interactive] path')
+      .evaluateAll((els) => els.some((el) => (el as SVGElement).style.transform !== ''));
+    expect(moved).toBe(false);
   });
 });
