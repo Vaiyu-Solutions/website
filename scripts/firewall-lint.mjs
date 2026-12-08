@@ -10,7 +10,7 @@ const TEXT_EXT = new Set(['.html', '.xml', '.css', '.js', '.json', '.svg', '.txt
 // Brand/product names — case-insensitive; distinctive enough not to false-positive.
 // `g` is required: built HTML is minified onto a single line, so without it only
 // the first violation in the whole file would ever be reported.
-const TERMS = /verysafe|safecompute|attestation/gi;
+const TERMS = /verysafe|safecompute|attestation|nilaya|koshaya/gi;
 // Product acronyms — case-sensitive AND word-boundaried, so legitimate terms like
 // the BraTS benchmark (which contains "raTS") are never flagged.
 const ACRONYMS = /\bRATS\b|\bSLSA\b|\bHSM\b/g;
