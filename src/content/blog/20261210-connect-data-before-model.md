@@ -3,7 +3,7 @@ title: "Connect the data before you train the model"
 date: 2026-12-10
 excerpt: "Half of the CEOs in IBM's 2025 study reported disconnected technology. For one AI decision, we think joining the data is the first job, and it comes before the model."
 tags: [data, delivery]
-draft: true
+draft: false
 ---
 
 ## TL;DR
